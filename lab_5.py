@@ -21,10 +21,10 @@ class Fighter:
         self.name = name
 
     def set_health(self, health):
-        self.health = health
+        self.health = max(0, health)
 
     def set_damage(self, damage):
-        self.damagePerAttack = damage
+        self.damagePerAttack = max(0, damage)
 
     def __str__(self):
         return (
@@ -61,16 +61,29 @@ class Fight:
         )
 
     def get_winner(self):
+        if self.fighter1.health == 0 and self.fighter2.health == 0:
+        return None
+
+        if self.fighter1.health == 0:
+        return self.fighter2.name
+
+        if self.fighter2.health == 0:
+        return self.fighter1.name
+        
         if (self.fighter1.damagePerAttack <= 0 and self.fighter2.damagePerAttack <= 0):
             return None
+        if self.fighter1.damagePerAttack <= 0:
+            return self.fighter2.name
+        if self.fighter2.damagePerAttack <= 0:
+            return self.fighter1.name
 
         while True:
-            self.fighter2.health -= self.fighter1.damagePerAttack
+            self.fighter2.set_health(self.fighter2.health - self.fighter1.damagePerAttack)
 
             if self.fighter2.health <= 0:
                 return self.fighter1.name
 
-            self.fighter1.health -= self.fighter2.damagePerAttack
+            self.fighter1.set_health(self.fighter1.health - self.fighter2.damagePerAttack)
 
             if self.fighter1.health <= 0:
                 return self.fighter2.name
